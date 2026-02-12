@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Http\Controllers;
+use App\Models\Gallery;
+use Illuminate\Http\Request;
+
+class GalleryController extends Controller
+{
+    public function gallery(){
+
+        $galleries = Gallery::latest()->get();
+
+        return view('layout.gallery-page', compact('galleries'));
+    }
+}
